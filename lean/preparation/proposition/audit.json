@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. Epoch zero is allowed, and the tolerance endpoints zero and one are outside the quantified interval.",
+      "clause": "uniform_quantifiers",
+      "conclusion": "The same constant governs the work bound for every admissible instance and every tolerance strictly between zero and one.",
+      "definitions": "One instance consists of an admissible least squares coefficient matrix and any starting point after translating the minimizer to the origin.",
+      "dependencies": "The uniformity comes from the worst case comparison in Table One. Its explicit outer quantifier is linked to the epoch bound at the end of the Lean target.",
+      "hypotheses": "The instance is restricted to a positive natural dimension and a nonsingular square real matrix with unit Hessian diagonal.",
+      "nonvacuity": "The identity matrix in every positive dimension meets the matrix assumptions, and any strictly interior positive tolerance can be chosen.",
+      "quantifiers": "The positive real constant precedes the dimension, the instance, the starting point and the tolerance. The epoch count is chosen after those data.",
+      "scope_and_credit": "Sun, Luo, and Ye state the quantitative version in Table One. The paper describes the broader comparison with independent sampling as widely conjectured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the coefficient is either positive one or negative one, so centering and the unit diagonal condition both remain well defined.",
+      "clause": "quadratic_and_centering",
+      "conclusion": "The shifted quadratic depends on the matrix and error alone. Every initial error is realized by taking the initial point equal to the minimizer plus that error.",
+      "definitions": "The Hessian is transpose times the coefficient matrix. The least squares objective is centered at its unique minimizer by subtracting that minimizer from each iterate.",
+      "dependencies": "Equation Twenty-three supplies the least squares objective. Theorem Three supplies the square nonsingular setting and identity diagonal blocks, specialized to scalar blocks.",
+      "hypotheses": "Nonzero determinant makes the coefficient matrix invertible, and each Hessian diagonal entry equals one. The right hand side and the initial point are arbitrary.",
+      "nonvacuity": "For an invertible coefficient matrix every right hand side gives a unique minimizer. The identity example permits every real starting error.",
+      "quantifiers": "The matrix ranges over all finite square real matrices with nonzero determinant in each positive dimension. The starting error later ranges over every real vector.",
+      "scope_and_credit": "The source is the unconstrained scalar form of the least squares problem in Sun, Luo, and Ye. Translating the minimizer preserves its exact coordinate iteration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity of the smallest eigenvalue permits multiple minimizers on the sphere while leaving the least scalar value unique.",
+      "clause": "coordinate_condition_number",
+      "conclusion": "The least Rayleigh value equals the smallest Hessian eigenvalue, and the trace condition makes the coordinate descent condition number its reciprocal.",
+      "definitions": "The sum of squares defines the squared Euclidean norm, and the sum of each coordinate times the corresponding Hessian product defines the Rayleigh quadratic form.",
+      "dependencies": "The paper defines the condition number next to Table One. The target uses the standard least Rayleigh value of a symmetric real matrix to represent its denominator.",
+      "hypotheses": "The positive dimension gives a nonempty unit sphere. Invertibility gives positive definiteness, and the unit diagonal makes the trace equal the dimension.",
+      "nonvacuity": "The continuous quadratic form attains a minimum on the nonempty compact unit sphere, and positive definiteness makes that minimum strictly positive.",
+      "quantifiers": "For each admissible matrix the target takes any positive real value satisfying the minimum characterization on the unit sphere.",
+      "scope_and_credit": "The normalization and condition number are those used in the equal diagonal comparison of Sun, Luo, and Ye on PDF page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one there is a single permutation. At epoch zero the mean is the deterministic starting error and involves no random draws.",
+      "clause": "permuted_update_and_expectation",
+      "conclusion": "The uniform average of the linear sweeps applied to the prior mean gives the next mean, so the recursion yields the centered expected iterate.",
+      "definitions": "A coordinate update subtracts the selected component of the Hessian times the current error only at that coordinate. A sweep folds these updates from first to last in the permutation.",
+      "dependencies": "Equation Twenty-five gives one exact update. Equation Thirty-nine defines the uniform average of the inverse sweep factors, and Equation Forty-eight gives the centered mean update.",
+      "hypotheses": "The unit diagonal removes the scalar denominator for exact coordinate minimization. The new order is uniform and independent of the error produced by earlier orders.",
+      "nonvacuity": "The permutation set always contains the identity, its cardinality is the factorial of the dimension, and this factorial is positive.",
+      "quantifiers": "Each epoch averages over every permutation of the full finite coordinate set. The recurrence starts from an arbitrary deterministic real error vector.",
+      "scope_and_credit": "This is the independently redrawn permutation model for random permutation coordinate descent analyzed by Sun, Luo, and Ye.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the starting error is zero, epoch zero satisfies the multiplied accuracy inequality. For a nonzero start the inequality is equivalent to the relative quotient.",
+      "clause": "relative_iterate_accuracy",
+      "conclusion": "The Euclidean distance from the expected iterate to the minimizer is at most the tolerance times the initial Euclidean distance to the minimizer.",
+      "definitions": "The Euclidean norm is the square root of the sum of squared coordinates. Linearity of expectation gives the centered expected iterate from the expected centered error.",
+      "dependencies": "Table One selects expected iterates, and footnote Seven and the discussion on PDF page twenty-three give the iterate error ratio.",
+      "hypotheses": "The initial error can be any real vector. The tolerance is strictly positive and strictly below one, as needed for relative accuracy and its logarithmic cost.",
+      "nonvacuity": "A nonzero starting vector is admissible for the identity instance. Because the tolerance is less than one, such a vector cannot meet the guarantee at epoch zero.",
+      "quantifiers": "Each initial error and each tolerance strictly between zero and one has a natural epoch count that must satisfy both bounds at the same epoch.",
+      "scope_and_credit": "The Sun, Luo, and Ye table specifies the norm of the expected iterate error. The target applies the norm after taking the mean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At tolerances at most one half, adding one changes the logarithmic factor by a bounded ratio. For looser tolerances, the same epoch chosen for one half suffices with a uniform adjustment of the constant.",
+      "clause": "dense_work_bound",
+      "conclusion": "Total normalized arithmetic work is bounded by the squared dimension times the condition number times one plus the logarithm of the reciprocal tolerance, with a universal multiplier.",
+      "definitions": "The squared dimension scales the epoch count using the dense residual cost model. The inverse least eigenvalue supplies the condition number, and the logarithm is natural.",
+      "dependencies": "Section Two, subsection Three gives the per epoch cost with a maintained residual. Table One and footnote Six specify the conjectured total work order.",
+      "hypotheses": "The dimension is positive and the least eigenvalue is positive. Taking the reciprocal of a tolerance strictly between zero and one gives a positive logarithm.",
+      "nonvacuity": "In any positive dimension the work scale is nonzero. The existence of an epoch within this work budget for all instances is the conjectured content.",
+      "quantifiers": "The same epoch count meeting the accuracy requirement has a work bound with the one positive constant fixed before the dimension and the instance.",
+      "scope_and_credit": "The stronger Table One bound is the target. Theorem Three of Sun, Luo, and Ye supplies a bound with an additional dimension factor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9aeb47db117e1ff356be0a56902baebdd79a05b43966a3c4b47c4de094f4f23",
+  "repository": "lean4human/L4H-20261211-195816-4D15-RandomlyPermutedCoordinateDescentForEqualDiagonalQuadratics",
+  "reviewer_operation": "site-review-hKVV8E0J2zmYL332vLKeAsallNUU56TSkrgTBUeE_HY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "PDF pages eleven and twelve specify the least squares problem, exact scalar coordinate update and dense work per epoch. Theorem Three supplies the matrix assumptions, and Table One with footnotes Six and Seven states the requested worst case work order and selects the expected iterate error. Equation Forty-eight and the following discussion define its centered mean recurrence and relative accuracy. The remark after Equation Fifty-four confirms the stronger scalar rate is a conjecture. The frozen proposition preserves that instance class, the order of all quantifiers, the iterate norm, and the cost and accuracy bounds at one common epoch.",
+  "source_digest": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96",
+  "target_id": "proposition"
+}
