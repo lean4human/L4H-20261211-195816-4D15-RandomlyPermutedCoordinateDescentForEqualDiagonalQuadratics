@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-195816-4D15-RandomlyPermutedCoordinateDescentForEqualDiagonalQuadratics",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a universal constant $C>0$ such that, for every instance above and every $0<\\varepsilon<1$, some integer $k\\ge 0$ satisfies both\n$$\n\\bigl\\lVert\\mathbb E[x^k]-x^\\ast\\bigr\\rVert_2\n\\le \\varepsilon\\,\\lVert x^0-x^\\ast\\rVert_2,\n\\qquad\nn^2 k\\le C n^2\\kappa_{\\rm CD}\\bigl(1+\\log(1/\\varepsilon)\\bigr)?\n$$\nThe paper counts each epoch using the dense residual update, whose arithmetic cost is of order $n^2$. The bound expresses the conjectured worst-case work of $O(n^2\\kappa_{\\rm CD}\\log(1/\\varepsilon))$. The additive one makes the estimate uniform as $\\varepsilon$ approaches one.",
+          "title": "Conjectured rate of randomly permuted coordinate descent for equal-diagonal quadratics",
+          "value": "This asks whether drawing a fresh permutation in every epoch matches the known worst-case arithmetic complexity order of independent coordinate sampling on positive definite quadratics with unit diagonal, when the error is measured at the expected iterate."
+        },
+        "zh": {
+          "statement": "是否存在一个通用常数 $C>0$，使得对每个上述实例和每个 $0<\\varepsilon<1$，都存在整数 $k\\ge 0$ 同时满足\n$$\n\\bigl\\lVert\\mathbb E[x^k]-x^\\ast\\bigr\\rVert_2\n\\le \\varepsilon\\,\\lVert x^0-x^\\ast\\rVert_2,\n\\qquad\nn^2 k\\le C n^2\\kappa_{\\rm CD}\\bigl(1+\\log(1/\\varepsilon)\\bigr)?\n$$\n论文采用维护稠密残差的更新方式，每轮的算术运算量为 $n^2$ 阶。上式表达原文猜测的最坏情形运算复杂度 $O(n^2\\kappa_{\\rm CD}\\log(1/\\varepsilon))$。加一使估计在 $\\varepsilon$ 接近一时仍可统一表述。",
+          "title": "等对角二次问题的随机置换坐标下降收敛率猜想",
+          "value": "本题问单位对角正定二次问题中，若以期望迭代点衡量误差，每轮重抽排列能否达到独立坐标抽样已知的最坏情形算术运算复杂度阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ruoyu Sun",
+          "Zhi-Quan Luo",
+          "Yinyu Ye"
+        ],
+        "locator": "Section Three, subsection Two, Table One and footnotes Six and Seven, on PDF page eighteen. See also the remark after Equation Fifty-four in Section Four, subsection Three, on PDF page twenty-four.",
+        "path": "README.md",
+        "prior_credit": "Sun, Luo, and Ye record the conjectured complexity in Table One and describe the projection inequality as a sufficient route. They cite prior work for the rate of independently randomized coordinate descent and for special cases of randomly permuted coordinate descent.",
+        "revision": "2004865767ae641cc24d986ea74d1ed34b1cdae6",
+        "sha256": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96"
+      },
+      "state": "preparing",
+      "target_digest": "6552eeadab3a3cce5d773fd7a4753d1a8f10ee6805f2cf991fe8c246db1675b6"
+    }
+  }
 }
