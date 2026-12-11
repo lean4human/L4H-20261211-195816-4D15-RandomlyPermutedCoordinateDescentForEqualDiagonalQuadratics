@@ -24,6 +24,30 @@
           "value": "本题问单位对角正定二次问题中，若以期望迭代点衡量误差，每轮重抽排列能否达到独立坐标抽样已知的最坏情形算术运算复杂度阶。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one has one permutation. A zero initial error can use epoch zero. Adding one to the logarithm gives the finite epoch bound uniformly for tolerances approaching one.",
+        "correspondence": {
+          "conclusion": "One universal constant bounds dense arithmetic work at an epoch achieving the relative Euclidean error of the expected iterate. The work order is quadratic in dimension, linear in the coordinate descent condition number and logarithmic in reciprocal tolerance.",
+          "correspondence": "Centering at the unique minimizer makes every exact coordinate update linear. Uniform permutation averaging followed by iteration agrees with the mean recurrence in Equation Forty-eight, and the Rayleigh minimum represents the smallest Hessian eigenvalue.",
+          "definitions": "Equations Twenty-three, Twenty-five and Forty-eight identify the objective, exact scalar update and mean recurrence. The coordinate descent condition number uses the smallest Hessian eigenvalue and the unit average eigenvalue.",
+          "hypotheses": "The third arXiv version assumes a nonsingular square real coefficient matrix in Theorem Three. Scalar identity blocks give unit diagonal, and the algorithm uses a fresh uniform permutation at each epoch.",
+          "reviewer": "site-review-hKVV8E0J2zmYL332vLKeAsallNUU56TSkrgTBUeE_HY",
+          "scope": "Table One poses the scalar convergence rate as a separate problem. The remark after Equation Fifty-four presents the projection matrix conjecture as a sufficient condition for this rate, with independent sampling providing the comparison rate.",
+          "source_statement": "Table One and footnotes Six and Seven on PDF page eighteen isolate the conjectured computation order for the equal diagonal random permutation method, measured at its expected iterate."
+        },
+        "dependencies": "The target imports Mathlib and defines the recurrence and bounds directly. The source interpretation uses the paper’s scalar update, dense residual cost and uniform independent sampling model.",
+        "domains": "Positive natural dimensions, nonsingular real square coefficient matrices with unit Hessian diagonal, arbitrary real starting errors, and real tolerances strictly between zero and one. The witness is a natural epoch count.",
+        "evidence": {
+          "audit_sha256": "767441e4de9846507ae644c28fff58ae3f47181975b39a3f44f0e218c29db609",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9aeb47db117e1ff356be0a56902baebdd79a05b43966a3c4b47c4de094f4f23"
+        },
+        "nonvacuity": "The identity coefficient matrix gives admissible instances in every positive dimension. In each admissible instance the positive Rayleigh minimum is attained, so the least eigenvalue premise is satisfiable.",
+        "preparer": "site-publication-2004865767ae641cc24d986ea74d1ed34b1cdae6",
+        "reviewer": "site-review-hKVV8E0J2zmYL332vLKeAsallNUU56TSkrgTBUeE_HY",
+        "source_sha256": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96",
+        "target_digest": "6552eeadab3a3cce5d773fd7a4753d1a8f10ee6805f2cf991fe8c246db1675b6"
+      },
       "source": {
         "authors": [
           "Ruoyu Sun",
@@ -36,7 +60,7 @@
         "revision": "2004865767ae641cc24d986ea74d1ed34b1cdae6",
         "sha256": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6552eeadab3a3cce5d773fd7a4753d1a8f10ee6805f2cf991fe8c246db1675b6"
     }
   }
