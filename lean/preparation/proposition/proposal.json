@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a universal constant $C>0$ such that, for every instance above and every $0<\\varepsilon<1$, some integer $k\\ge 0$ satisfies both",
+      "id": "uniform_quantifiers",
+      "lean_fragment": "    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ), 0 < n →\n      ∀ (A : Matrix (Fin n) (Fin n) ℝ), A.det ≠ 0 →\n      let H : Matrix (Fin n) (Fin n) ℝ := A.transpose * A\n      (∀ i : Fin n, H i i = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$, let $A\\in\\mathbb R^{n\\times n}$ be nonsingular, and suppose the Hessian $H=A^\\top A$ has $H_{ii}=1$ for every $i$. For arbitrary $b,x^0\\in\\mathbb R^n$, consider $f(x)=\\tfrac12\\lVert Ax-b\\rVert_2^2$ and its unique minimizer $x^\\ast=A^{-1}b$. Set $\\kappa_{\\rm CD}=\\lambda_{\\mathrm{avg}}(H)/\\lambda_{\\min}(H)=1/\\lambda_{\\min}(H)$, where $\\lambda_{\\mathrm{avg}}(H)$ and $\\lambda_{\\min}(H)$ are the average and smallest eigenvalues.",
+      "id": "quadratic_and_centering",
+      "lean_fragment": "      ∀ (n : ℕ), 0 < n →\n      ∀ (A : Matrix (Fin n) (Fin n) ℝ), A.det ≠ 0 →\n      let H : Matrix (Fin n) (Fin n) ℝ := A.transpose * A\n      (∀ i : Fin n, H i i = 1) →\n      let normSquared : (Fin n → ℝ) → ℝ :=\n        fun v => Finset.univ.sum (fun i : Fin n => (v i) ^ 2)\n      let energy : (Fin n → ℝ) → ℝ :=\n        fun v => Finset.univ.sum (fun i : Fin n => v i * (H.mulVec v) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$, let $A\\in\\mathbb R^{n\\times n}$ be nonsingular, and suppose the Hessian $H=A^\\top A$ has $H_{ii}=1$ for every $i$. For arbitrary $b,x^0\\in\\mathbb R^n$, consider $f(x)=\\tfrac12\\lVert Ax-b\\rVert_2^2$ and its unique minimizer $x^\\ast=A^{-1}b$. Set $\\kappa_{\\rm CD}=\\lambda_{\\mathrm{avg}}(H)/\\lambda_{\\min}(H)=1/\\lambda_{\\min}(H)$, where $\\lambda_{\\mathrm{avg}}(H)$ and $\\lambda_{\\min}(H)$ are the average and smallest eigenvalues.",
+      "id": "coordinate_condition_number",
+      "lean_fragment": "      (∀ i : Fin n, H i i = 1) →\n      let normSquared : (Fin n → ℝ) → ℝ :=\n        fun v => Finset.univ.sum (fun i : Fin n => (v i) ^ 2)\n      let energy : (Fin n → ℝ) → ℝ :=\n        fun v => Finset.univ.sum (fun i : Fin n => v i * (H.mulVec v) i)\n      ∀ (lambdaMin : ℝ), 0 < lambdaMin →\n      IsLeast {q : ℝ | ∃ v : Fin n → ℝ, normSquared v = 1 ∧ energy v = q} lambdaMin →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each epoch, draw a fresh uniform permutation of the $n$ coordinates, independently of earlier epochs. In that order, exactly minimize $f$ in each coordinate with the others held fixed. With $e=x-x^\\ast$ and $u_i$ the $i$th standard basis vector, the update in coordinate $i$ is $e\\leftarrow e-(He)_i u_i$. Write $x^k$ for the random iterate after $k$ epochs and take expectation over all the permutations drawn through that epoch.",
+      "id": "permuted_update_and_expectation",
+      "lean_fragment": "      let update : (Fin n → ℝ) → Fin n → (Fin n → ℝ) :=\n        fun error i j => if j = i then error j - (H.mulVec error) i else error j\n      let sweep : Equiv.Perm (Fin n) → (Fin n → ℝ) → (Fin n → ℝ) :=\n        fun order error => (List.ofFn (fun i : Fin n => order i)).foldl update error\n      let meanSweep : (Fin n → ℝ) → (Fin n → ℝ) :=\n        fun error j =>\n          ((n.factorial : ℝ)⁻¹) *\n            Finset.univ.sum (fun order : Equiv.Perm (Fin n) => sweep order error j)\n      ∀ (initialError : Fin n → ℝ) (epsilon : ℝ), 0 < epsilon → epsilon < 1 →\n      let expectedError : ℕ → (Fin n → ℝ) :=\n        Nat.rec (motive := fun _ => Fin n → ℝ) initialError\n          (fun _ priorMean => meanSweep priorMean)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a universal constant $C>0$ such that, for every instance above and every $0<\\varepsilon<1$, some integer $k\\ge 0$ satisfies both\n$$\n\\bigl\\lVert\\mathbb E[x^k]-x^\\ast\\bigr\\rVert_2\n\\le \\varepsilon\\,\\lVert x^0-x^\\ast\\rVert_2,\n\\qquad\nn^2 k\\le C n^2\\kappa_{\\rm CD}\\bigl(1+\\log(1/\\varepsilon)\\bigr)?\n$$",
+      "id": "relative_iterate_accuracy",
+      "lean_fragment": "      ∀ (initialError : Fin n → ℝ) (epsilon : ℝ), 0 < epsilon → epsilon < 1 →\n      let expectedError : ℕ → (Fin n → ℝ) :=\n        Nat.rec (motive := fun _ => Fin n → ℝ) initialError\n          (fun _ priorMean => meanSweep priorMean)\n      ∃ k : ℕ,\n        (n : ℝ) ^ 2 * (k : ℝ) ≤\n          C * (n : ℝ) ^ 2 * lambdaMin⁻¹ * (1 + Real.log (1 / epsilon)) ∧\n        Real.sqrt (normSquared (expectedError k)) ≤\n          epsilon * Real.sqrt (normSquared initialError)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a universal constant $C>0$ such that, for every instance above and every $0<\\varepsilon<1$, some integer $k\\ge 0$ satisfies both\n$$\n\\bigl\\lVert\\mathbb E[x^k]-x^\\ast\\bigr\\rVert_2\n\\le \\varepsilon\\,\\lVert x^0-x^\\ast\\rVert_2,\n\\qquad\nn^2 k\\le C n^2\\kappa_{\\rm CD}\\bigl(1+\\log(1/\\varepsilon)\\bigr)?\n$$\nThe paper counts each epoch using the dense residual update, whose arithmetic cost is of order $n^2$. The bound expresses the conjectured worst-case work of $O(n^2\\kappa_{\\rm CD}\\log(1/\\varepsilon))$. The additive one makes the estimate uniform as $\\varepsilon$ approaches one.",
+      "id": "dense_work_bound",
+      "lean_fragment": "      ∃ k : ℕ,\n        (n : ℝ) ^ 2 * (k : ℝ) ≤\n          C * (n : ℝ) ^ 2 * lambdaMin⁻¹ * (1 + Real.log (1 / epsilon)) ∧\n        Real.sqrt (normSquared (expectedError k)) ≤\n          epsilon * Real.sqrt (normSquared initialError)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2004865767ae641cc24d986ea74d1ed34b1cdae6",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies a single constant across all dimensions, admissible matrices, starting points and accuracies. It bounds the number of epochs and the Euclidean distance of the expected iterate from the minimizer at the same epoch.",
+      "credit": "Ruoyu Sun, Zhi-Quan Luo, and Yinyu Ye state this quantitative conjecture in Table One of their third arXiv version. They establish a bound with one additional factor of the dimension and identify their projection inequality as a sufficient route to the conjectured rate.",
+      "motivation": "A fresh random permutation visits every coordinate once per epoch. The question asks whether its worst case arithmetic work for expected iterate accuracy matches that of independent random coordinate sampling on positive definite quadratics with unit diagonal.",
+      "statement": "Is there a universal constant $C>0$ such that, for every instance above and every $0<\\varepsilon<1$, some integer $k\\ge 0$ satisfies both\n$$\n\\bigl\\lVert\\mathbb E[x^k]-x^\\ast\\bigr\\rVert_2\n\\le \\varepsilon\\,\\lVert x^0-x^\\ast\\rVert_2,\n\\qquad\nn^2 k\\le C n^2\\kappa_{\\rm CD}\\bigl(1+\\log(1/\\varepsilon)\\bigr)?\n$$\nThe paper counts each epoch using the dense residual update, whose arithmetic cost is of order $n^2$. The bound expresses the conjectured worst-case work of $O(n^2\\kappa_{\\rm CD}\\log(1/\\varepsilon))$. The additive one makes the estimate uniform as $\\varepsilon$ approaches one.",
+      "title": "Conjectured rate of randomly permuted coordinate descent for equal-diagonal quadratics"
+    },
+    "zh": {
+      "contribution": "命题用一个常数统一控制所有维数、符合假设的矩阵、初始点与精度，并要求同一轮数既满足稠密运算量上界，又使期望迭代点与极小点的欧氏距离达到相对误差要求。",
+      "credit": "Ruoyu Sun、Zhi-Quan Luo 和 Yinyu Ye 在论文第三版的表一中列出这一量化猜想。他们证明了多一个维数因子的复杂度上界，并指出投影矩阵不等式是推出所猜速率的一条充分途径。",
+      "motivation": "每轮独立重抽一个排列，使所有坐标恰好各更新一次。本题问在单位对角正定二次问题上，为达到给定的期望迭代点精度，这一方法能否达到独立随机坐标抽样的最坏情形算术运算复杂度阶。",
+      "statement": "是否存在一个通用常数 $C>0$，使得对每个上述实例和每个 $0<\\varepsilon<1$，都存在整数 $k\\ge 0$ 同时满足\n$$\n\\bigl\\lVert\\mathbb E[x^k]-x^\\ast\\bigr\\rVert_2\n\\le \\varepsilon\\,\\lVert x^0-x^\\ast\\rVert_2,\n\\qquad\nn^2 k\\le C n^2\\kappa_{\\rm CD}\\bigl(1+\\log(1/\\varepsilon)\\bigr)?\n$$\n论文采用维护稠密残差的更新方式，每轮的算术运算量为 $n^2$ 阶。上式表达原文猜测的最坏情形运算复杂度 $O(n^2\\kappa_{\\rm CD}\\log(1/\\varepsilon))$。加一使估计在 $\\varepsilon$ 接近一时仍可统一表述。",
+      "title": "等对角二次问题的随机置换坐标下降收敛率猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-195816-4D15-RandomlyPermutedCoordinateDescentForEqualDiagonalQuadratics",
+  "review_scope": {
+    "boundary_cases": "Dimension one has one permutation. A zero initial error can use epoch zero. Adding one to the logarithm gives the finite epoch bound uniformly for tolerances approaching one.",
+    "correspondence": {
+      "conclusion": "One universal constant bounds dense arithmetic work at an epoch achieving the relative Euclidean error of the expected iterate. The work order is quadratic in dimension, linear in the coordinate descent condition number and logarithmic in reciprocal tolerance.",
+      "correspondence": "Centering at the unique minimizer makes every exact coordinate update linear. Uniform permutation averaging followed by iteration agrees with the mean recurrence in Equation Forty-eight, and the Rayleigh minimum represents the smallest Hessian eigenvalue.",
+      "definitions": "Equations Twenty-three, Twenty-five and Forty-eight identify the objective, exact scalar update and mean recurrence. The coordinate descent condition number uses the smallest Hessian eigenvalue and the unit average eigenvalue.",
+      "hypotheses": "The third arXiv version assumes a nonsingular square real coefficient matrix in Theorem Three. Scalar identity blocks give unit diagonal, and the algorithm uses a fresh uniform permutation at each epoch.",
+      "reviewer": "site-review-hKVV8E0J2zmYL332vLKeAsallNUU56TSkrgTBUeE_HY",
+      "scope": "Table One poses the scalar convergence rate as a separate problem. The remark after Equation Fifty-four presents the projection matrix conjecture as a sufficient condition for this rate, with independent sampling providing the comparison rate.",
+      "source_statement": "Table One and footnotes Six and Seven on PDF page eighteen isolate the conjectured computation order for the equal diagonal random permutation method, measured at its expected iterate."
+    },
+    "dependencies": "The target imports Mathlib and defines the recurrence and bounds directly. The source interpretation uses the paper’s scalar update, dense residual cost and uniform independent sampling model.",
+    "domains": "Positive natural dimensions, nonsingular real square coefficient matrices with unit Hessian diagonal, arbitrary real starting errors, and real tolerances strictly between zero and one. The witness is a natural epoch count.",
+    "nonvacuity": "The identity coefficient matrix gives admissible instances in every positive dimension. In each admissible instance the positive Rayleigh minimum is attained, so the least eigenvalue premise is satisfiable.",
+    "preparer": "site-publication-2004865767ae641cc24d986ea74d1ed34b1cdae6",
+    "reviewer": "site-review-hKVV8E0J2zmYL332vLKeAsallNUU56TSkrgTBUeE_HY",
+    "source_sha256": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96",
+    "target_digest": "6552eeadab3a3cce5d773fd7a4753d1a8f10ee6805f2cf991fe8c246db1675b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ruoyu Sun",
+      "Zhi-Quan Luo",
+      "Yinyu Ye"
+    ],
+    "locator": "Section Three, subsection Two, Table One and footnotes Six and Seven, on PDF page eighteen. See also the remark after Equation Fifty-four in Section Four, subsection Three, on PDF page twenty-four.",
+    "path": "README.md",
+    "prior_credit": "Sun, Luo, and Ye record the conjectured complexity in Table One and describe the projection inequality as a sufficient route. They cite prior work for the rate of independently randomized coordinate descent and for special cases of randomly permuted coordinate descent.",
+    "revision": "2004865767ae641cc24d986ea74d1ed34b1cdae6",
+    "sha256": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96"
+  },
+  "source_digest": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96",
+  "sources": {
+    "README.md": {
+      "sha256": "190d3ea73f8a5ea5f373cd7c8445cd78df0e27a7a8e66a8535d8b7f8b27e1d96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ), 0 < n →\n      ∀ (A : Matrix (Fin n) (Fin n) ℝ), A.det ≠ 0 →\n      let H : Matrix (Fin n) (Fin n) ℝ := A.transpose * A\n      (∀ i : Fin n, H i i = 1) →\n      let normSquared : (Fin n → ℝ) → ℝ :=\n        fun v => Finset.univ.sum (fun i : Fin n => (v i) ^ 2)\n      let energy : (Fin n → ℝ) → ℝ :=\n        fun v => Finset.univ.sum (fun i : Fin n => v i * (H.mulVec v) i)\n      ∀ (lambdaMin : ℝ), 0 < lambdaMin →\n      IsLeast {q : ℝ | ∃ v : Fin n → ℝ, normSquared v = 1 ∧ energy v = q} lambdaMin →\n      let update : (Fin n → ℝ) → Fin n → (Fin n → ℝ) :=\n        fun error i j => if j = i then error j - (H.mulVec error) i else error j\n      let sweep : Equiv.Perm (Fin n) → (Fin n → ℝ) → (Fin n → ℝ) :=\n        fun order error => (List.ofFn (fun i : Fin n => order i)).foldl update error\n      let meanSweep : (Fin n → ℝ) → (Fin n → ℝ) :=\n        fun error j =>\n          ((n.factorial : ℝ)⁻¹) *\n            Finset.univ.sum (fun order : Equiv.Perm (Fin n) => sweep order error j)\n      ∀ (initialError : Fin n → ℝ) (epsilon : ℝ), 0 < epsilon → epsilon < 1 →\n      let expectedError : ℕ → (Fin n → ℝ) :=\n        Nat.rec (motive := fun _ => Fin n → ℝ) initialError\n          (fun _ priorMean => meanSweep priorMean)\n      ∃ k : ℕ,\n        (n : ℝ) ^ 2 * (k : ℝ) ≤\n          C * (n : ℝ) ^ 2 * lambdaMin⁻¹ * (1 + Real.log (1 / epsilon)) ∧\n        Real.sqrt (normSquared (expectedError k)) ≤\n          epsilon * Real.sqrt (normSquared initialError)\n",
+    "state": "preparing",
+    "target_digest": "6552eeadab3a3cce5d773fd7a4753d1a8f10ee6805f2cf991fe8c246db1675b6"
+  },
+  "target_id": "proposition"
+}
